@@ -23,7 +23,7 @@ def ensure_chroma_db():
     if not os.path.exists(DB_DIR):
         os.makedirs(DB_DIR, exist_ok=True)
         zip_path = "chroma_db.zip"
-        url = f"https://drive.google.com/uc?id={GDRIVE_FILE_ID}"
+        url = f"https://drive.google.com/uc?id={https://drive.google.com/file/d/18XA-6ej0oVpuy2hx7D0et5IUrCI6w8jw/view?usp=drive_link}"
         gdown.download(url, zip_path, quiet=False)
         with zipfile.ZipFile(zip_path, "r") as zf:
             zf.extractall(".")
