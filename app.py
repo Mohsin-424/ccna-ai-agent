@@ -72,7 +72,7 @@ st.markdown(
     <div class="hero-title">🌐 CCNA AI Studio &amp; Topology Designer</div>
     <div class="hero-sub">100% Free Cloud Edition — Groq API + LangGraph + ChromaDB RAG + Exportable Diagrams</div>
     <div style="margin-top: 10px;">
-        <span class="badge">Groq Llama 3.3 70B</span>
+        <span class="badge">Groq GPT-OSS-20B / Qwen 3.8 27B</span>
         <span class="badge">LangGraph</span>
         <span class="badge">ChromaDB RAG</span>
         <span class="badge">Graphviz PNG/SVG</span>
@@ -149,7 +149,11 @@ with tab_draw:
 
   if st.button("🚀 Generate Topology Diagram", type="primary"):
     with st.spinner("Designing your network topology..."):
-      llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+      llm = ChatGroq(
+          model="qwen/qwen3.8-27b",
+          temperature=0,
+          reasoning_format="hidden",
+      )
 
       if engine.startswith("Graphviz"):
         sys_msg = (
