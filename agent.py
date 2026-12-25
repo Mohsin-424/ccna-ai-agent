@@ -19,16 +19,17 @@ DB_DIR = "./chroma_db"
 # Replace with your actual Google Drive File ID from Step 1
 GDRIVE_FILE_ID = "1ABC123xyz456_FILE_ID"
 
-def ensure_chroma_db():
-    if not os.path.exists(DB_DIR):
-        os.makedirs(DB_DIR, exist_ok=True)
-        zip_path = "chroma_db.zip"
-        url = f"https://drive.google.com/uc?id={https://drive.google.com/file/d/18XA-6ej0oVpuy2hx7D0et5IUrCI6w8jw/view?usp=drive_link}"
-        gdown.download(url, zip_path, quiet=False)
-        with zipfile.ZipFile(zip_path, "r") as zf:
-            zf.extractall(".")
-        os.remove(zip_path)
+GDRIVE_FILE_ID = "18XA-6ej0oVpuy2hx7D0et5IUrCI6w8jw"
 
+def ensure_chroma_db():
+  if not os.path.exists(DB_DIR):
+    os.makedirs(DB_DIR, exist_ok=True)
+    zip_path = "chroma_db.zip"
+    gdown.download(id=GDRIVE_FILE_ID, output=zip_path, quiet=False, fuzzy=True)
+    with zipfile.ZipFile(zip_path, "r") as zf:
+      zf.extractall(".")
+    os.remove(zip_path)
+      
 ensure_chroma_db()
 EMBEDDINGS = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
