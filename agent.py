@@ -12,6 +12,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langgraph.graph import START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
+import streamlit as st
 
 DB_DIR = "./chroma_db"
 GDRIVE_FILE_ID = "18XA-6ej0oVpuy2hx7D0et5IUrCI6w8jw"
@@ -128,9 +129,19 @@ class AgentState(TypedDict):
 
 
 def build_agent():
+  api_key = os.getenv("GROQ_API_KEY")
+  if not api_key and "GROQ_API_KEY" in st.secrets:
+    api_key = st.secrets["GROQ_API_KEY"]
+
+  if not api_key:
+    raise ValueError(
+        "GROQ_API_KEY not found in environment variables or Streamlit secrets."
+    )
+
   llm = ChatGroq(
-      model="openai/gpt-oss-120b",
+      model="llama-3.3-70b-versatile",
       temperature=0,
+      api_key=api_key.strip(),
   ).bind_tools(TOOLS)
 
   def chatbot_node(state: AgentState):
